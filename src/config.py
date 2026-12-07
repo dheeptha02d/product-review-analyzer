@@ -13,7 +13,7 @@ if not GROQ_API_KEY:
 
 # Model configuration
 MODEL_A = "openai/gpt-oss-20b"
-
+MODEL_B = "openai/gpt-oss-120b"
 # Generation settings
 TEMPERATURE = 0.2
 MAX_COMPLETION_TOKENS = 500
