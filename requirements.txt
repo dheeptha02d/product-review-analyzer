@@ -1,0 +1,10 @@
+groq
+python-dotenv
+pydantic
+pandas
+scikit-learn
+fastapi
+uvicorn[standard]
+pytest
+httpx
+tenacity
