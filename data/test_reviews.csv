@@ -1,0 +1,12 @@
+
+review_id,review_text,sentiment,rating,topics
+101,"The camera takes beautiful pictures and works perfectly",positive,5,"camera;performance"
+102,"The charger stopped working within one week",negative,1,"durability;charger"
+103,"Nice design but the sound quality is disappointing",mixed,3,"design;quality"
+104,"The product is okay for everyday use",neutral,3,"performance"
+105,"Excellent customer service and quick replacement",positive,5,"customer service;delivery"
+106,"Very expensive and the quality does not justify the price",negative,2,"price;quality"
+107,"Battery lasts all day, but charging takes too long",mixed,3,"battery;charging"
+108,"Average quality and average packaging",neutral,3,"quality;packaging"
+109,"Fantastic product, works better than expected",positive,5,"performance;quality"
+110,"Poor material and uncomfortable to use",negative,2,"quality;comfort"
