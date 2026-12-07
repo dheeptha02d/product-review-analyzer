@@ -1,5 +1,10 @@
 
-from groq import Groq
+from groq import (
+    Groq,
+    RateLimitError,
+    APIConnectionError,
+    APIStatusError
+)
 
 from src.config import (
     GROQ_API_KEY,
@@ -8,39 +13,50 @@ from src.config import (
     MAX_COMPLETION_TOKENS
 )
 
-# Initialize Groq client
+
 client = Groq(api_key=GROQ_API_KEY)
 
 
-def generate_response(review):
+def generate_response(review, system_prompt):
 
-    response = client.chat.completions.create(
+    try:
 
-        model=MODEL_A,
+        response = client.chat.completions.create(
 
-        messages=[
-            {
-                "role": "system",
-                "content": (
-                    "You are a product review analysis assistant. "
-                    "Analyze customer reviews accurately."
-                )
-            },
-            {
-                "role": "user",
-                "content": review
-            }
-        ],
+            model=MODEL_A,
 
-        temperature=TEMPERATURE,
+            messages=[
+                {
+                    "role": "system",
+                    "content": system_prompt
+                },
+                {
+                    "role": "user",
+                    "content": review
+                }
+            ],
 
-        max_completion_tokens=MAX_COMPLETION_TOKENS
-    )
+            temperature=TEMPERATURE,
 
-    return {
-        "content": response.choices[0].message.content,
-        "model": response.model,
-        "prompt_tokens": response.usage.prompt_tokens,
-        "completion_tokens": response.usage.completion_tokens,
-        "total_tokens": response.usage.total_tokens
-    }
+            max_completion_tokens=MAX_COMPLETION_TOKENS
+        )
+
+        return {
+            "content": response.choices[0].message.content,
+            "model": response.model,
+            "prompt_tokens": response.usage.prompt_tokens,
+            "completion_tokens": response.usage.completion_tokens,
+            "total_tokens": response.usage.total_tokens
+        }
+
+    except RateLimitError:
+        print("Rate limit exceeded.")
+        raise
+
+    except APIConnectionError:
+        print("Could not connect to Groq API.")
+        raise
+
+    except APIStatusError as error:
+        print("Groq API error:", error.status_code)
+        raise
